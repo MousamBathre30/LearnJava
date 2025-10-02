@@ -1,0 +1,210 @@
+# Mastering `java.util` Package 🧠⚡
+
+The `java.util` package is one of the most **powerful** and **foundational** parts of the Java Standard Library.  
+It provides **Collections**, **Utilities**, **Date & Time APIs**, and **Service classes**.  
+
+This guide + diagrams + code snippets will help you **master** `java.util` at a glance.  
+
+---
+
+## 📝 Collections Framework (The Core)
+
+The **Collections Framework** is the **heart** of `java.util`.  
+It defines **interfaces** for common data structures, provides **ready-to-use implementations**, and **utility classes** to operate on them.
+
+### 🌳 Mind Map of Collections Framework
+
+```mermaid
+mindmap
+  root((java.util))
+    📝 Collections Framework
+      Interfaces
+        Collection<E>
+        List<E>
+        Set<E>
+        SortedSet<E>
+        NavigableSet<E>
+        Queue<E>
+        Deque<E>
+        Map<K,V>
+        SortedMap<K,V>
+        NavigableMap<K,V>
+        Iterator / ListIterator / Spliterator
+      Implementations
+        List
+          ArrayList
+          LinkedList
+          Vector / Stack
+        Set
+          HashSet
+          LinkedHashSet
+          TreeSet
+        Queue/Deque
+          PriorityQueue
+          ArrayDeque
+        Map
+          HashMap / LinkedHashMap
+          TreeMap
+          WeakHashMap
+          IdentityHashMap
+          Hashtable / Properties
+          EnumMap
+      Utility Classes
+        Collections
+        Arrays
+        Objects
+        Optional
+      Legacy
+        Enumeration<E>
+        BitSet
+        Stack
+        Dictionary<K,V>
+        Vector
+
+
+🔎 Key Concepts + Code Examples
+Collection Interface
+
+Root of the hierarchy. Defines basic operations like add, remove, iterator.
+
+Collection<String> fruits = new ArrayList<>();
+fruits.add("Apple");
+fruits.add("Mango");
+for (String f : fruits) {
+    System.out.println(f);
+}
+
+List (Ordered, allows duplicates)
+
+ArrayList (resizable array, fast random access)
+
+LinkedList (linked nodes, fast insert/delete)
+
+Vector/Stack (legacy, synchronized)
+
+List<Integer> numbers = new ArrayList<>();
+numbers.add(10);
+numbers.add(20);
+System.out.println(numbers.get(1)); // 20
+
+Set (No duplicates)
+
+HashSet (fast hash-based set, no order)
+
+LinkedHashSet (remembers insertion order)
+
+TreeSet (sorted set)
+
+Set<String> cities = new HashSet<>();
+cities.add("Delhi");
+cities.add("Delhi"); // ignored
+System.out.println(cities);
+
+Queue / Deque (FIFO / double-ended)
+
+PriorityQueue (elements ordered by priority)
+
+ArrayDeque (fast double-ended queue)
+
+Queue<String> queue = new LinkedList<>();
+queue.offer("A");
+queue.offer("B");
+System.out.println(queue.poll()); // A
+
+Queue<String> queue = new LinkedList<>();
+queue.offer("A");
+queue.offer("B");
+System.out.println(queue.poll()); // A
+
+
+Map (Key-Value pairs)
+
+HashMap (most used, hash-based, unsorted)
+
+LinkedHashMap (remembers insertion order)
+
+TreeMap (sorted map by key)
+
+WeakHashMap (keys removed when no strong refs)
+
+IdentityHashMap (compares by == not equals())
+
+Hashtable/Properties (legacy, synchronized)
+
+EnumMap (optimized for enum keys)
+
+
+Map<String, Integer> ages = new HashMap<>();
+ages.put("Alice", 25);
+ages.put("Bob", 30);
+System.out.println(ages.get("Alice")); // 25
+
+
+ Utility Classes
+
+Collections – static methods like sort, reverse, unmodifiableList
+
+Arrays – static methods for arrays (sort, binarySearch)
+
+Objects – null-safe equals, hash, compare
+
+Optional – wrap values to avoid null checks
+
+List<String> names = Arrays.asList("Zoe", "Anna", "Mike");
+Collections.sort(names);
+System.out.println(names); // [Anna, Mike, Zoe]
+
+Optional<String> opt = Optional.of("Hello");
+opt.ifPresent(System.out::println);
+         
+Legacy
+
+Enumeration (replaced by Iterator)
+
+Stack (use Deque instead)
+
+Dictionary (use Map instead)
+
+Vector (use ArrayList instead)
+
+Stack<Integer> stack = new Stack<>();
+stack.push(1);
+stack.push(2);
+System.out.println(stack.pop()); // 2
+
+
+ 🕒 Date & Time (Old)
+
+java.util includes the old date/time API (before Java 8):
+
+flowchart LR
+    Date --> Calendar
+    Calendar --> GregorianCalendar
+    Calendar --> TimeZone
+    TimeZone --> SimpleTimeZone
+    Calendar --> Locale
+    Calendar --> Timer & TimerTask
+
+
+Date – represents a specific instant (mutable, outdated)
+
+Calendar – date/time with fields
+
+GregorianCalendar – default calendar implementation
+
+TimeZone & SimpleTimeZone – time zone handling
+
+Locale – language & region settings
+
+Timer & TimerTask – simple scheduling tasks
+
+⚠️ Use java.time (Java 8+) instead for modern date/time.        
+
+Date now = new Date();
+System.out.println(now);
+
+Calendar cal = Calendar.getInstance();
+cal.add(Calendar.DAY_OF_MONTH, 1);
+System.out.println(cal.getTime());
+         
+
